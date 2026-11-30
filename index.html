@@ -37,6 +37,22 @@
   --display-tracking: -0.03em;
   --display-tracking-xl: -0.04em;
 }
+  /* games: the phones stand in a lit panel like the project cards, rising from its bottom edge */
+  #games .games-stage { height: 100%; min-height: 0; }
+  @media (max-width: 1023px) { #games .games-stage { height: auto; } }
+  #games .games-panel { --p-r: var(--r-lg); height: 100%; min-height: 0; border-radius: var(--r-lg); container-type: size; }
+  #games .phones { container-type: normal; position: absolute; left: 50%; top: 11cqh; translate: -50% 0; display: flex; align-items: flex-start; gap: 6cqw; height: auto; margin: 0; justify-content: center; }
+  #games .phone { --w: min(38cqw, 50cqh, 300px); width: var(--w); padding: calc(var(--w) * .035); border-radius: calc(var(--w) * .16); }
+  #games .phone--b { margin-top: 9cqh; }
+  #games .phone__bar { height: calc(var(--w) * .11); padding: 0 calc(var(--w) * .08); border-radius: calc(var(--w) * .125) calc(var(--w) * .125) 0 0; font-size: calc(var(--w) * .044); }
+  #games .phone__bar i { width: calc(var(--w) * .28); height: calc(var(--w) * .074); }
+  #games .phone img { width: 100%; height: auto; aspect-ratio: 786 / 1500; object-fit: cover; object-position: top; border-radius: 0; }
+  #games .phone::before, #games .phone::after { display: none; }
+  @media (max-width: 1023px) {
+    #games .fill { display: block; }
+    #games .games-panel { height: auto; aspect-ratio: 1 / .82; margin-top: var(--s-7); }
+  }
+  @media (max-width: 639px) { #games .games-panel { margin-top: var(--s-6); aspect-ratio: 1 / 1; } }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
@@ -263,7 +279,6 @@
   }
   @media (max-width: 359px) { #games { --hm: 2; } }
   @media (min-width: 640px) and (max-width: 1023px) {
-    #games { --h: 2; }
     #games .fill { display: block; }
     .phones { height: auto; justify-content: flex-start; margin-top: var(--s-7); }
     .phone { width: min(260px, calc(50% - 16px)); }
@@ -384,10 +399,10 @@
         <h2 id="exp-h">Eight years of React in production. <span class="muted">Four of them leading frontend teams</span></h2>
       </div>
       <ul class="rows jobs">
-        <li><span class="jobs__co"><a class="link" href="https://freedx.com/">FreedX</a><small>Senior Frontend Engineer · 2025 – now</small></span><span class="jobs__what">Trading, P2P, payments and the back office of a crypto exchange.</span></li>
+        <li><span class="jobs__co"><a class="link" href="https://freedx.com/" target="_blank" rel="noopener noreferrer">FreedX</a><small>Senior Frontend Engineer · 2025 – now</small></span><span class="jobs__what">Trading, P2P, payments and the back office of a crypto exchange.</span></li>
         <li><span class="jobs__co">Priotix<small>Lead Frontend Engineer, SBM · 2023 – 2025</small></span><span class="jobs__what">Led the frontend of a construction platform from its first release.</span></li>
-        <li><span class="jobs__co"><a class="link" href="https://inomma.com/">Inomma</a><small>Frontend Developer, then Tech Lead · 2021 – 2023</small></span><span class="jobs__what">Web shops for Scopely games, then the Invader portal builder.</span></li>
-        <li><span class="jobs__co"><a class="link" href="https://www.bluip.com/">BluIP</a><small>Frontend Developer · 2019 – 2021</small></span><span class="jobs__what">React interfaces for a cloud communications provider.</span></li>
+        <li><span class="jobs__co"><a class="link" href="https://inomma.com/" target="_blank" rel="noopener noreferrer">Inomma</a><small>Frontend Developer, then Tech Lead · 2021 – 2023</small></span><span class="jobs__what">Web shops for Scopely games, then the Invader portal builder.</span></li>
+        <li><span class="jobs__co"><a class="link" href="https://www.bluip.com/" target="_blank" rel="noopener noreferrer">BluIP</a><small>Frontend Developer · 2019 – 2021</small></span><span class="jobs__what">React interfaces for a cloud communications provider.</span></li>
       </ul>
       <div class="grid exp-stats" data-moment="counter-rolls">
         <div class="span-3"><p class="t-stat">8</p><p class="t-small muted">years building with React</p></div>
@@ -408,7 +423,7 @@
           <article class="card card--row card--open span-6">
             <h3>Approval workflow frontend for SBM</h3>
             <p>Contracts, correspondence and tasks for a construction company, signed off step by step in one platform.</p>
-            <div class="panel" data-ground="sky">
+            <div class="panel" data-ground="sky" data-ui-pause-host>
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-panel ui-checks" data-ui="checklist">
                   <div class="ui-checks__head"><div class="ui-title">Contract SP-118 · Supply of rebar</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
@@ -427,8 +442,8 @@
           <article class="card card--row card--open span-6">
             <h3>Web shops for Scopely games</h3>
             <p>Player portals for The Walking Dead, Looney Tunes and WWE Champions: offers, coins and tournaments.</p>
-            <div class="panel" data-ground="sky">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px">
+            <div class="panel" data-ground="sky" data-ui-pause-host>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-notify" data-ui="notify">
                   <ul class="ui-notify__list" data-notify-list>
                     <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3" aria-hidden="true">LT</span><span class="ui-note__text"><span class="ui-note__title">Special offer bought<time>now</time></span><span class="ui-note__body">Mega bundle, 1,200 coins and a legendary card</span></span><span class="ui-btn ui-btn--sm ui-note__btn">View</span></li>
@@ -445,8 +460,8 @@
         <article class="card card--row card--open span-6">
           <h3>Frontend for the Invader portal builder</h3>
           <p>One codebase to launch a web shop for every new game. I set up the monorepo, its standards and its CI.</p>
-          <div class="panel" data-ground="sky">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px;--ay-sm:16px">
+          <div class="panel" data-ground="sky" data-ui-pause-host>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px;--ay-sm:16px" data-ui-loop>
               <div class="ui ui-panel ui-code" data-ui="code">
                 <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>portal.config.ts</span><span class="ui-code__tab"><i class="ui-code__lang">TS</i>theme.ts</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>New</span></div>
                 <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">export default</span> <span class="f">definePortal</span>({</span>
@@ -464,8 +479,8 @@
         <article class="card card--row card--open span-6">
           <h3>The FreedX back office frontend</h3>
           <p>Admin tools for support, compliance and marketing, with two-factor sign-off on every sensitive action.</p>
-          <div class="panel" data-ground="sky">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px">
+          <div class="panel" data-ground="sky" data-ui-pause-host>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px" data-ui-loop>
               <div class="ui ui-panel ui-toggles" data-ui="toggles">
                 <div class="ui-head"><div class="ui-title">Customer #20418 · Actions</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 4 on</div></div>
                 <ul class="ui-toggles__list">
@@ -520,13 +535,14 @@
           <h2 id="games-h">Mobile apps: two puzzle games of my own</h2>
           <p class="t-lead">Puzzle games in React Native and Expo, launching on the App Store and Google Play under the Joytap Games label.</p>
           <ul class="games-list">
-            <li><img src="img/hoppy-icon.webp" alt="Hoppy Blocks app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://hoppyblocks.com">Hoppy Blocks</a></p><p>A block puzzle with an endless mode and 300 levels. The game rules run in a pure TypeScript engine, fully unit-tested.</p></div></li>
-            <li><img src="img/gloss-icon.webp" alt="Gloss Maze app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://glossmaze.com">Gloss Maze</a></p><p>A maze-painting puzzle with 400 generated levels, each one checked as solvable by a built-in solver.</p></div></li>
+            <li><img src="img/hoppy-icon.webp" alt="Hoppy Blocks app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://hoppyblocks.com" target="_blank" rel="noopener noreferrer">Hoppy Blocks</a></p><p>A block puzzle with an endless mode and 300 levels. The game rules run in a pure TypeScript engine, fully unit-tested.</p></div></li>
+            <li><img src="img/gloss-icon.webp" alt="Gloss Maze app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://glossmaze.com" target="_blank" rel="noopener noreferrer">Gloss Maze</a></p><p>A maze-painting puzzle with 400 generated levels, each one checked as solvable by a built-in solver.</p></div></li>
           </ul>
         </div>
-        <div class="span-6 start-7 phones">
-          <figure class="phone" style="--bar:#161d4a;--bar-ink:#fff;--ar:786/1500"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/hoppy-1.webp" alt="Hoppy Blocks home screen with Classic and Adventure modes" width="786" height="1500" loading="lazy"></figure>
-          <figure class="phone" style="--bar:#e3efd4;--bar-ink:#1f2a12;--ar:400/885"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/gloss-1.webp" alt="Gloss Maze level 12, the ball painting the maze orange" width="400" height="885" loading="lazy"></figure>
+        <div class="span-6 start-7 games-stage"><div class="panel games-panel" data-ground="sky"><div class="phones">
+          <figure class="phone phone--a" style="--bar:#161d4a;--bar-ink:#fff"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/hoppy-1.webp" alt="Hoppy Blocks home screen with Classic and Adventure modes" width="786" height="1500" loading="lazy"></figure>
+          <figure class="phone phone--b" style="--bar:#e3efd4;--bar-ink:#1f2a12"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/gloss-1.webp" alt="Gloss Maze level 12, the ball painting the maze orange" width="400" height="885" loading="lazy"></figure>
+          </div></div>
         </div>
       </div>
     </div>
@@ -550,7 +566,7 @@
         </div>
         <div class="span-2 start-7 footer__col"><h3>Work</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#games">Games</a></li></ul></div>
         <div class="span-2 start-9 footer__col"><h3>About</h3><ul><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li></ul></div>
-        <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="mailto:nsargsyan996@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/narek-sargsyan-076711198">LinkedIn</a></li><li><a href="tel:+37494736363">Call</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="mailto:nsargsyan996@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/narek-sargsyan-076711198" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="tel:+37494736363">Call</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Narek Sargsyan</span>
