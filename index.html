@@ -149,6 +149,8 @@
   .mk-lvl dl { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto; gap: 3px 12px; margin: 0; font-size: 12px; }
   .mk-lvl dt { color: #8f8f96; } .mk-lvl dd { margin: 0; text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
   .mk .mk-card + .mk-card, .mk > .mk-card { margin-top: 16px; }
+  .mk-two > .mk-card { margin-top: 0; }
+  .mk-two { align-items: stretch; }
   .mk-req .mk-row b { font-size: 15px; } .mk-req .mk-row span { margin-left: auto; color: #8f8f96; }
   .mk-bar { height: 4px; border-radius: 2px; background: #26272e; margin-top: 8px; overflow: hidden; }
   .mk-bar i { display: block; height: 100%; background: #f3f1ed; border-radius: 2px; }
@@ -234,6 +236,10 @@
   .phone__bar i { width: 76px; height: 20px; border-radius: 12px; background: #000; }
   .phone__bar .phone__sig { font-weight: 500; }
   .phone img { display: block; width: 100%; height: auto; border-radius: 0 0 34px 34px; }
+  @media (min-width: 1024px) {
+    .phones { container-type: size; align-items: flex-start; }
+    .phone { width: min(272px, calc(50% - 16px), calc((100cqh - 56px) * 0.452)); }
+  }
   .games-list { display: grid; gap: var(--s-6); margin-top: var(--s-6); padding: 0; list-style: none; }
   .games-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); }
   .games-list img { width: 56px; height: 56px; border-radius: 14px; }
@@ -256,6 +262,12 @@
     .tools { margin-bottom: var(--s-6); }
   }
   @media (max-width: 359px) { #games { --hm: 2; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #games { --h: 2; }
+    #games .fill { display: block; }
+    .phones { height: auto; justify-content: flex-start; margin-top: var(--s-7); }
+    .phone { width: min(260px, calc(50% - 16px)); }
+  }
   @media (max-width: 639px) { .nav__actions .btn { padding-inline: var(--s-4); } }
   @media (max-width: 400px) { .nav__name { display: none; } }
 </style>
@@ -300,7 +312,7 @@
       <div class="hero__media span-6 start-7">
         <div class="reel" id="reel" aria-roledescription="carousel" aria-label="FreedX screens I built, drawn">
           <div class="reel__win">
-            <div class="reel__bar" aria-hidden="true"><span class="reel__dots"><i></i><i></i><i></i></span><span class="reel__url"><svg viewBox="0 0 16 16"><path d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/></svg><span id="reel-url">freedx.com/convert</span></span></div>
+            <div class="reel__bar" aria-hidden="true"><span class="reel__dots"><i></i><i></i><i></i></span></div>
             <div class="reel__stage">
               <figure class="shot is-on" data-url="freedx.com/convert" role="img" aria-label="Convert: swap coins at a fixed quote, with live hot pairs"><div class="mk mk-split">
   <div><p class="mk-h">Convert</p><p class="mk-sub">Hot pairs, live over WebSockets</p>
@@ -513,8 +525,8 @@
           </ul>
         </div>
         <div class="span-6 start-7 phones">
-          <figure class="phone" style="--bar:#161d4a;--bar-ink:#fff"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/hoppy-1.webp" alt="Hoppy Blocks home screen with Classic and Adventure modes" width="786" height="1500" loading="lazy"></figure>
-          <figure class="phone" style="--bar:#e3efd4;--bar-ink:#1f2a12"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/gloss-1.webp" alt="Gloss Maze level 12, the ball painting the maze orange" width="400" height="885" loading="lazy"></figure>
+          <figure class="phone" style="--bar:#161d4a;--bar-ink:#fff;--ar:786/1500"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/hoppy-1.webp" alt="Hoppy Blocks home screen with Classic and Adventure modes" width="786" height="1500" loading="lazy"></figure>
+          <figure class="phone" style="--bar:#e3efd4;--bar-ink:#1f2a12;--ar:400/885"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/gloss-1.webp" alt="Gloss Maze level 12, the ball painting the maze orange" width="400" height="885" loading="lazy"></figure>
         </div>
       </div>
     </div>
@@ -553,7 +565,7 @@
   const root = document.getElementById('reel');
   if (root) {
     const shots = [...root.querySelectorAll('.shot')], dots = [...root.querySelectorAll('.reel__dot')];
-    const url = document.getElementById('reel-url'), n = document.getElementById('reel-n'), play = document.getElementById('reel-play');
+    const n = document.getElementById('reel-n'), play = document.getElementById('reel-play');
     const stage = root.querySelector('.reel__stage');
     const fit = () => stage.style.setProperty('--k', Math.min(1, stage.clientWidth / 720).toFixed(4));
     const ro = new ResizeObserver(fit); ro.observe(stage); fit();
@@ -563,7 +575,7 @@
       i = (k + shots.length) % shots.length;
       shots.forEach((s, j) => { s.classList.toggle('is-on', j === i); s.toggleAttribute('aria-hidden', j !== i); });
       dots.forEach((d, j) => { d.classList.toggle('is-on', j === i); d.toggleAttribute('aria-current', j === i); });
-      url.textContent = shots[i].dataset.url; n.textContent = i + 1;
+      n.textContent = i + 1;
       
     };
     const tick = () => { clearTimeout(timer); if (!paused && !hover && !document.hidden) timer = setTimeout(() => { show(i + 1); tick(); }, 3600); };
