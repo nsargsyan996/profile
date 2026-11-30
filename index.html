@@ -97,6 +97,35 @@
     #projects .card::before { align-self: start; }
     #projects .card > .panel { grid-column: 1; grid-row: 4; margin-top: var(--s-5); height: auto; }
   }
+  /* games: the App Store screenshots of both games run in two rows, opposite ways */
+  #games .store-rows { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 3.5cqh; }
+  #games .shots { --rh: min(calc((100cqh - 15cqh) / 2), 400px); overflow: hidden; }
+  #games .shots ul { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  #games .shots__track { width: max-content; animation: shots-l 48s linear infinite; }
+  #games .shots__set ul { padding-right: 16px; }
+  #games .shots--r .shots__track { animation-name: shots-r; animation-duration: 56s; }
+  #games .shots img { display: block; height: var(--rh); width: auto; border-radius: calc(var(--rh) * .06); box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 18px 36px -18px rgb(0 0 0 / .45); }
+  #games .games-panel:hover .shots__track { animation-play-state: paused; }
+  @keyframes shots-l { to { transform: translateX(-50%); } }
+  @keyframes shots-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { #games .shots__track { animation: none; } }
+  /* the games panel: a night-to-dusk gradient, Hoppy's indigo above, Gloss's peach below */
+  :root #games .games-panel.panel {
+    background-color: #120f26;
+    background-image:
+      radial-gradient(60% 45% at 18% 12%, rgb(108 76 255 / .55), transparent 70%),
+      radial-gradient(50% 40% at 88% 30%, rgb(214 64 196 / .35), transparent 70%),
+      radial-gradient(70% 50% at 80% 100%, rgb(255 150 112 / .75), transparent 72%),
+      radial-gradient(55% 45% at 10% 92%, rgb(255 196 120 / .45), transparent 70%),
+      linear-gradient(180deg, #14102e 0%, #2a1858 38%, #6a3474 66%, #c9727a 88%, #eea58a 100%);
+  }
+  :root #games .games-panel.panel::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(1px 1px at 12% 18%, #fff9, transparent), radial-gradient(1px 1px at 34% 8%, #fff7, transparent),
+      radial-gradient(1.5px 1.5px at 62% 14%, #fffa, transparent), radial-gradient(1px 1px at 78% 6%, #fff8, transparent),
+      radial-gradient(1px 1px at 90% 22%, #fff6, transparent), radial-gradient(1px 1px at 48% 26%, #fff5, transparent); }
+  #games .store-rows { z-index: 1; }
+  #games .shots__track { display: flex; gap: 0; }
+  #games .shots img { box-shadow: 0 2px 4px rgb(0 0 0 / .2), 0 24px 48px -20px rgb(0 0 0 / .6); }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
@@ -582,10 +611,7 @@
             <li><img src="img/gloss-icon.webp" alt="Gloss Maze app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://glossmaze.com" target="_blank" rel="noopener noreferrer">Gloss Maze</a></p><p>A maze-painting puzzle with 400 generated levels, each one checked as solvable by a built-in solver.</p></div></li>
           </ul>
         </div>
-        <div class="span-6 start-7 games-stage"><div class="panel games-panel" data-ground="sky"><div class="phones">
-          <figure class="phone phone--a" style="--bar:#161d4a;--bar-ink:#fff"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/hoppy-1.webp" alt="Hoppy Blocks home screen with Classic and Adventure modes" width="786" height="1500" loading="lazy"></figure>
-          <figure class="phone phone--b" style="--bar:#e3efd4;--bar-ink:#1f2a12"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/gloss-1.webp" alt="Gloss Maze level 12, the ball painting the maze orange" width="400" height="885" loading="lazy"></figure>
-          </div></div>
+        <div class="span-6 start-7 games-stage"><div class="panel games-panel" data-ground="sky"><div class="store-rows"><div class="shots shots--l"><ul class="shots__track"><li class="shots__set"><ul><li><img src="img/hoppy-s6.webp" alt="Hoppy Blocks home screen with Classic and Adventure modes" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s1.webp" alt="Hoppy Blocks board: drag blocks to clear lines" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s2.webp" alt="Hoppy Blocks level with hidden gems to collect" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s3.webp" alt="Hoppy Blocks Adventure map with 300 levels" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s4.webp" alt="Hoppy Blocks level complete with three stars" width="350" height="760" loading="lazy"></li></ul></li><li class="shots__set" aria-hidden="true"><ul><li><img src="img/hoppy-s6.webp" alt="" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s1.webp" alt="" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s2.webp" alt="" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s3.webp" alt="" width="350" height="760" loading="lazy"></li><li><img src="img/hoppy-s4.webp" alt="" width="350" height="760" loading="lazy"></li></ul></li></ul></div><div class="shots shots--r"><ul class="shots__track"><li class="shots__set"><ul><li><img src="img/gloss-s1.webp" alt="Gloss Maze: swipe to roll the ball and paint" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s2.webp" alt="Gloss Maze level 18 in purple" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s3.webp" alt="Gloss Maze level 34 in blue" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s5.webp" alt="Gloss Maze home screen" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s4.webp" alt="Gloss Maze level solved with three stars" width="428" height="760" loading="lazy"></li></ul></li><li class="shots__set" aria-hidden="true"><ul><li><img src="img/gloss-s1.webp" alt="" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s2.webp" alt="" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s3.webp" alt="" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s5.webp" alt="" width="428" height="760" loading="lazy"></li><li><img src="img/gloss-s4.webp" alt="" width="428" height="760" loading="lazy"></li></ul></li></ul></div></div></div></div>
         </div>
       </div>
     </div>
