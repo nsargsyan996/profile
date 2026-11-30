@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Narek Sargsyan: lead frontend engineer in Yerevan</title>
+<meta name="description" content="Lead and senior frontend engineer with 8 years of React, building trading platforms, enterprise tools and mobile games.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Narek Sargsyan: lead frontend engineer in Yerevan">
+<meta property="og:description" content="8 years of React. Trading platforms, enterprise tools and mobile games.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191919">
+<!-- <link rel="canonical" href="https://[Narek's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #191919; --p-surface: #222222; --p-ink: #f3f1ed; --p-muted: #9b9892;
+  --p-accent: #f3f1ed; --p-accent-ink: #191919; --p-action: #f3f1ed; --p-action-ink: #191919;
+  --p-inv-bg: #f3f1ed; --p-inv-surface: #e6e3dd; --p-inv-ink: #191919; --p-inv-muted: #5f5c57;
+  --p-inv-accent: #191919; --p-inv-accent-ink: #f3f1ed; --p-inv-action: #191919; --p-inv-action-ink: #f3f1ed;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-text: "Outfit", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
+<style>
+  /* the hero reel: FreedX screens in one browser window */
+  .reel { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-5) 0 0 var(--s-6); background: radial-gradient(120% 80% at 70% 0%, #2c2c2c, #1d1d1d 65%); overflow: hidden; }
+  .reel__ctrl { order: -1; padding-right: var(--s-5); }
+  .reel__win { flex: 1 1 0; min-height: 0; width: calc(100% - var(--s-5)); display: flex; flex-direction: column; border-radius: 14px 14px 0 0; overflow: hidden; background: #0b0c10; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 40px 80px -32px rgba(0, 0, 0, .8); }
+  .reel__bar { display: flex; align-items: center; gap: var(--s-4); height: 36px; flex: none; padding: 0 var(--s-4); background: #16171c; border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
+  .reel__dots { display: flex; gap: 6px; }
+  .reel__dots i { width: 9px; height: 9px; border-radius: 50%; background: #34353b; }
+  .reel__url { flex: 1; max-width: 300px; display: flex; align-items: center; justify-content: center; gap: 6px; height: 22px; margin: 0 auto; border-radius: 6px; background: #0e0f13; color: var(--muted); font: 400 12px/1 var(--font-mono); }
+  .reel__url svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .reel__stage { position: relative; flex: 1 1 0; min-height: 0; }
+  .shot { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.025); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform 1.2s cubic-bezier(.22,1,.36,1); }
+  .shot.is-on { opacity: 1; transform: none; }
+  .reel__stage { background: #0b0c10; }
+  .reel__ctrl { display: flex; align-items: center; gap: var(--s-2); }
+  .reel__nav { display: flex; gap: 2px; margin-right: auto; }
+  .reel__dot { position: relative; width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .reel__dot::after { content: ""; position: absolute; left: 4px; right: 4px; top: 21px; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: background-color .2s; }
+  .reel__dot.is-on::after { background: var(--ink); }
+  .reel__dot:hover::after { background: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .reel__count { color: var(--muted); font: 400 13px/1 var(--font-mono); font-variant-numeric: tabular-nums; margin-right: var(--s-2); }
+  .reel__btn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); cursor: pointer; transition: background-color .2s; }
+  .reel__btn:hover { background: var(--surface); }
+  .reel__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .reel__btn .ic-play { display: none; fill: currentColor; stroke: none; }
+  .reel__btn[aria-pressed="true"] .ic-play { display: block; }
+  .reel__btn[aria-pressed="true"] .ic-pause { display: none; }
+  @media (max-width: 1023px) { .reel { position: relative; inset: auto; height: 460px; } }
+  @media (max-width: 639px) { .reel { height: 340px; padding: var(--s-3) 0 0 var(--s-4); gap: var(--s-2); } .reel__win { width: calc(100% - var(--s-4)); } .reel__count { display: none; } .reel__dot { width: 18px; } .reel__url { font-size: 11px; } .reel__ctrl { padding-right: var(--s-3); } }
+  @media (prefers-reduced-motion: reduce) { .shot { transition: none; transform: none; } }
+  /* drawn FreedX screens inside the reel */
+  .mk { position: absolute; left: 0; top: 0; width: 720px; height: 720px; transform: scale(var(--k, 1)); transform-origin: 0 0; padding: 24px 26px; font: 400 13px/1.4 var(--font-text); color: #e9e8e4; overflow: hidden; }
+  .mk b { font-weight: 500; color: #fff; }
+  .mk p { margin: 0; }
+  .mk-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+  .mk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mk-three { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
+  .mk-h { font: 500 26px/1.1 var(--font-display); letter-spacing: -.02em; color: #fff; margin: 0 0 6px !important; }
+  .mk-sub, .mk-lbl, .mk-note { color: #8f8f96; font-size: 12px; }
+  .mk-lbl { margin: 12px 0 6px !important; }
+  .mk-r { text-align: right; margin-top: 6px !important; }
+  .mk-note { margin-top: 10px !important; text-align: center; }
+  .mk-card { background: #15161b; border: 1px solid #24252c; border-radius: 14px; padding: 16px 18px; }
+  .mk-split > .mk-card, .mk-split > div > .mk-card { margin-top: 14px; }
+  .mk-seg { display: flex; background: #1d1e24; border-radius: 10px; padding: 3px; }
+  .mk-seg > * { flex: 1; text-align: center; padding: 7px; border-radius: 8px; color: #8f8f96; }
+  .mk-seg b { background: #2e2f37; }
+  .mk-tabs { display: flex; gap: 18px; margin-bottom: 14px; color: #8f8f96; }
+  .mk-tabs b { box-shadow: 0 2px 0 #fff; padding-bottom: 6px; }
+  .mk-box { background: #1b1c22; border-radius: 12px; padding: 4px 14px 12px; margin-top: 12px; }
+  .mk-row { display: flex; align-items: center; gap: 10px; }
+  .mk-big { margin-left: auto; font: 500 22px/1 var(--font-display); color: #fff; font-variant-numeric: tabular-nums; }
+  .mk-swap { width: 30px; height: 30px; margin: -10px auto; position: relative; display: grid; place-items: center; border-radius: 8px; background: #2a2b33; color: #fff; }
+  .mk-btn { display: block; width: fit-content; min-width: 100%; margin-top: 14px; padding: 11px 16px; border-radius: 10px; background: #f3f1ed; color: #141414; font-weight: 500; text-align: center; }
+  .mk-field { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; border-radius: 10px; background: #1f2027; }
+  .mk-field .mk-big { margin-left: 0; font-size: 18px; flex: 1; }
+  .mk-pill { padding: 5px 10px; border-radius: 8px; background: #2c2d35; color: #fff; font-weight: 500; }
+  .mk-max { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .mk-chev { margin-left: auto; color: #8f8f96; }
+  .mk-coin { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #2c2d35; color: #fff; font: 600 9px/1 var(--font-mono); }
+  .mk-list { list-style: none; margin: 14px 0 0; padding: 0; }
+  .mk-list li { display: grid; grid-template-columns: 28px 1fr 90px 64px; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #1f2027; }
+  .mk-name { display: grid; color: #8f8f96; font-size: 11px; line-height: 1.3; }
+  .mk-name b { font-size: 13px; }
+  .mk-num { text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
+  .mk-chg { text-align: right; color: #c9c7c2; font-variant-numeric: tabular-nums; }
+  .mk-chg.is-down { color: #8f8f96; }
+  .mk-rows { list-style: none; padding: 0; margin: 6px 0 0; }
+  .mk-rows li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 12px; border-radius: 10px; border: 1px solid #24252c; margin-top: 8px; }
+  .mk-rows li em { grid-column: 1 / -1; font-style: normal; font-size: 11px; color: #c9c7c2; }
+  .mk-rows li:first-child { border-color: #5a5a62; }
+  .mk-side { display: grid; grid-template-columns: 160px 1fr; gap: 28px; }
+  .mk-nav { list-style: none; margin: 0; padding: 10px; border-radius: 14px; background: #121318; height: 100%; }
+  .mk-nav li { padding: 10px 12px; border-radius: 10px; color: #8f8f96; }
+  .mk-nav li.is-on { background: #23242b; color: #fff; }
+  .mk-steps { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 1px dashed #34353d; }
+  .mk-steps li { position: relative; margin-bottom: 22px; }
+  .mk-steps li::before { content: ""; position: absolute; left: -32px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #f3f1ed; box-shadow: 0 0 0 4px #0b0c10; }
+  .mk-st { font: 500 15px/1.2 var(--font-display); color: #fff; margin-bottom: 10px !important; }
+  .mk-addr { display: flex; gap: 18px; align-items: center; }
+  .mk-qr { width: 96px; height: 96px; padding: 8px; border-radius: 10px; background: #fff; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .mk-qr i { background: #111; } .mk-qr s { background: none; }
+  .mk-mono { font: 400 13px/1.3 var(--font-mono); color: #fff; padding: 10px 12px; border-radius: 10px; background: #1f2027; }
+  .mk-info { padding: 12px 14px; border-radius: 12px; background: #17181d; color: #c9c7c2; }
+  .mk-faq { list-style: none; padding: 0; margin: 0; }
+  .mk-faq li { padding: 16px 18px; margin-bottom: 10px; border-radius: 12px; background: #17181d; color: #fff; font-weight: 500; display: flex; justify-content: space-between; }
+  .mk-faq li::after { content: "⌄"; color: #8f8f96; }
+  .mk-kv { list-style: none; padding: 0; margin: 14px 0 0; }
+  .mk-kv li { display: flex; justify-content: space-between; padding: 7px 0; color: #8f8f96; }
+  .mk-kv li.is-total { border-top: 1px dashed #34353d; margin-top: 6px; padding-top: 12px; }
+  .mk-lvl { display: grid; grid-template-columns: 48px 1fr;  gap: 14px; align-items: center; }
+  .mk-lvl em { display: block; font-style: normal; font-size: 11px; color: #c9c7c2; margin-top: 4px; }
+  .mk-lvl.is-next { border-color: #4a4a52; }
+  .mk-hex { width: 48px; height: 48px; display: grid; place-items: center; clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); background: linear-gradient(160deg, #e8e8ea, #7c7c84); color: #141414; font: 600 18px/1 var(--font-display); }
+  .mk-lvl dl { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto; gap: 3px 12px; margin: 0; font-size: 12px; }
+  .mk-lvl dt { color: #8f8f96; } .mk-lvl dd { margin: 0; text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+  .mk .mk-card + .mk-card, .mk > .mk-card { margin-top: 16px; }
+  .mk-req .mk-row b { font-size: 15px; } .mk-req .mk-row span { margin-left: auto; color: #8f8f96; }
+  .mk-bar { height: 4px; border-radius: 2px; background: #26272e; margin-top: 8px; overflow: hidden; }
+  .mk-bar i { display: block; height: 100%; background: #f3f1ed; border-radius: 2px; }
+  .mk-hub { background: radial-gradient(60% 60% at 50% 50%, #1a1b22, #0b0c10); }
+  .mk-orb { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #3a3b42, #15161b 70%); box-shadow: inset 0 0 0 1px #2c2d34; color: #4a4b52; font: 600 calc(var(--s) / 2.4)/1 var(--font-display); transform: rotate(-14deg); }
+  .mk-chip { position: absolute; padding: 7px 12px; border-radius: 999px; background: #1d1e25; border: 1px solid #2c2d34; font-size: 11px; color: #c9c7c2; transform: rotate(-4deg); white-space: nowrap; }
+  .mk-hub__t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px; }
+  .mk-hub__t p { font: 400 34px/1.1 var(--font-display); letter-spacing: -.02em; color: #fff; }
+  .mk-hub__t .mk-btn { min-width: 0; margin: 18px auto 0; padding: 12px 26px; }
+  .mk-ticket { display: grid; grid-template-rows: auto 1fr; border-radius: 14px; background: #15161b; border: 1px solid #24252c; }
+  .mk-ticket > div { padding: 16px 18px; }
+  .mk-ticket > div:first-child { border-bottom: 2px dashed #2c2d34; }
+  .mk-ticket .mk-lbl { margin: 0 0 4px !important; }
+  .mk-amt { font: 500 26px/1 var(--font-display); color: #fff; }
+  .mk-ticket b { font: 500 18px/1.2 var(--font-display); }
+  .mk-ticket p { color: #8f8f96; margin-top: 6px !important; }
+  .mk-tag { display: inline-block; margin-top: 12px; padding: 5px 10px; border-radius: 8px; background: #1f2027; font-size: 11px; color: #c9c7c2; }
+  .mk-segbar { display: flex; gap: 6px; margin-top: 14px; } .mk-segbar i { flex: 1; height: 4px; border-radius: 2px; background: #26272e; } .mk-segbar i.on { background: #f3f1ed; }
+  /* the app frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  #projects .panel { --p-h: 300px; }
+  @media (max-width: 639px) {
+    #projects .panel { --p-h: 160px; }
+    .exp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); margin-top: var(--s-6); }
+    .phones { height: auto; justify-content: center; gap: var(--s-4); margin-top: var(--s-6); }
+    .phone { width: calc(50% - 8px); padding: 6px; border-radius: 30px; }
+    .phone__bar { height: 22px; padding: 0 14px; border-radius: 24px 24px 0 0; font-size: 10px; }
+    .phone__bar i { width: 48px; height: 14px; }
+    .phone img { border-radius: 0 0 24px 24px; }
+    #games .fill { display: block; }
+  }
+  /* inside visuals: the job rows, the tool tiles, the game screens */
+  .jobs > li { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); align-items: start; }
+  .jobs .jobs__when { display: block; margin-bottom: var(--s-1); }
+  .jobs .jobs__when { font-family: var(--font-mono); font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
+  .jobs .jobs__co { display: block; font-family: var(--font-display); font-size: var(--t-card); }
+  .jobs .jobs__co small { display: block; font-family: var(--font-text); font-size: var(--t-body); color: var(--muted); }
+  .jobs .jobs__what { color: var(--ink); }
+  @media (max-width: 767px) { .jobs > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }
+  .tools { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--s-5); margin: 0 0 var(--s-8); padding: 0; list-style: none; }
+  .tools li { display: grid; justify-items: start; gap: var(--s-2); font-size: var(--t-label); color: var(--muted); }
+  .tools .tool-ic { width: 64px; height: 64px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); display: grid; place-items: center; transition: background-color .2s cubic-bezier(.22,1,.36,1), box-shadow .2s cubic-bezier(.22,1,.36,1); }
+  .tools .tool-ic i { width: 28px; height: 28px; background-color: var(--ink); opacity: .82; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; transition: background-color .2s cubic-bezier(.22,1,.36,1), opacity .2s cubic-bezier(.22,1,.36,1); }
+  .tools li:hover .tool-ic { background: color-mix(in srgb, var(--ink) 7%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent); }
+  .tools li:hover .tool-ic i { background-color: var(--brand); opacity: 1; }
+  .tools li { color: var(--muted); transition: color .2s; }
+  .tools li:hover { color: var(--ink); }
+  @media (max-width: 1023px) { .tools { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tools li:nth-child(n+9) { display: none; } }
+  .skill-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); margin-bottom: var(--s-8); }
+  .skill-rows > li { display: block; padding-top: var(--s-4); }
+  .skill-rows > li:nth-child(2) { padding-top: var(--s-4); }
+  .skill-rows b { font-weight: 500; display: block; }
+  .skill-rows span { color: var(--muted); }
+  @media (max-width: 767px) { .skill-rows { grid-template-columns: minmax(0, 1fr); } }
+  .exp-stats { margin-top: var(--s-7); }
+  .exp-stats .t-small { margin-top: var(--s-2); }
+  #games .t-lead { margin-top: var(--s-5); }
+  .phones { display: flex; justify-content: flex-end; align-items: center; gap: var(--s-6); height: 100%; min-height: 0; }
+  .phone { position: relative; margin: 0; width: min(272px, calc(50% - 16px)); padding: 10px; border-radius: 44px; background: #0c0c0c; box-shadow: inset 0 0 0 1.5px #3a3a3a, inset 0 0 0 4px #141414, 0 32px 64px -24px rgba(0, 0, 0, .7); flex: none; }
+  .phone::before, .phone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #2a2a2a; }
+  .phone::before { left: -3px; top: 22%; height: 56px; box-shadow: 0 72px 0 #2a2a2a; }
+  .phone::after { right: -3px; top: 28%; height: 80px; }
+  .phone__bar { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 22px; border-radius: 34px 34px 0 0; background: var(--bar); color: var(--bar-ink); font: 600 12px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+  .phone__bar i { width: 76px; height: 20px; border-radius: 12px; background: #000; }
+  .phone__bar .phone__sig { font-weight: 500; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 0 0 34px 34px; }
+  .games-list { display: grid; gap: var(--s-6); margin-top: var(--s-6); padding: 0; list-style: none; }
+  .games-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); }
+  .games-list img { width: 56px; height: 56px; border-radius: 14px; }
+  .games-list .t-card { margin: 0 0 var(--s-1); }
+  .games-list p { margin: 0; }
+  @media (max-width: 639px) {
+    .phones { height: auto; justify-content: center; gap: var(--s-4); margin-top: var(--s-6); }
+    .phone { width: calc(50% - 8px); padding: 6px; border-radius: 30px; }
+    .phone__bar { height: 22px; padding: 0 14px; border-radius: 24px 24px 0 0; font-size: 10px; }
+    .phone__bar i { width: 48px; height: 14px; }
+    .phone img { border-radius: 0 0 24px 24px; }
+    .skill-rows { margin-bottom: var(--s-6); }
+    .skill-rows > li:nth-child(n+4) { display: none; }
+    .games-list p:not(.t-card) { display: none; }
+    .jobs .jobs__what { display: none; }
+    .exp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); margin-top: var(--s-6); }
+    .exp-stats > * { grid-column: auto; }
+    .games-list li { align-items: center; }
+    #games .t-lead { font-size: var(--t-body); }
+    .tools { margin-bottom: var(--s-6); }
+  }
+  @media (max-width: 359px) { #games { --hm: 2; } }
+  @media (max-width: 639px) { .nav__actions .btn { padding-inline: var(--s-4); } }
+  @media (max-width: 400px) { .nav__name { display: none; } }
+</style>
+</head>
+<body>
+<!-- type: software (a lead frontend engineer's portfolio: his own work shown as live UI)
+     deal: hero split, nav nav-centre, close close-type, footer footer-dark (dealt again: the statement ground drew the close button in a second look), rhythm dark-band, buttons arrow, mark ring,
+           palette: the client's own, graphite #191919 with warm white and grey text, monochrome, white for actions (he chose it; no green, no yellow),
+           type outfit (Outfit + DM Mono), the hero frame holds a slideshow of 8 FreedX screens (the client asked for it in place of the effect), lit ground sky
+     moments: counter-rolls (the last row of #experience), marquee-row (the last row of #skills) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="Narek Sargsyan, to the top"><span class="mark" data-mark="ring" aria-hidden="true"></span><span class="nav__name">Narek Sargsyan</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#skills">Skills</a></div>
+      <div class="nav__item"><a class="nav__link" href="#games">Games</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="Narek_Sargsyan_CV.pdf" download>Download CV</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Senior frontend engineer at FreedX</p>
+        <h1 id="hero-h">Narek Sargsyan, lead frontend engineer</h1>
+        <p class="hero__lead">I build trading platforms, enterprise tools and mobile games in React, Next.js and React Native. Eight years of React, the last four leading teams.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="Narek_Sargsyan_CV.pdf" download>Download CV<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="mailto:nsargsyan996@gmail.com">Email Narek</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <div class="reel" id="reel" aria-roledescription="carousel" aria-label="FreedX screens I built, drawn">
+          <div class="reel__win">
+            <div class="reel__bar" aria-hidden="true"><span class="reel__dots"><i></i><i></i><i></i></span><span class="reel__url"><svg viewBox="0 0 16 16"><path d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/></svg><span id="reel-url">freedx.com/convert</span></span></div>
+            <div class="reel__stage">
+              <figure class="shot is-on" data-url="freedx.com/convert" role="img" aria-label="Convert: swap coins at a fixed quote, with live hot pairs"><div class="mk mk-split">
+  <div><p class="mk-h">Convert</p><p class="mk-sub">Hot pairs, live over WebSockets</p>
+  <ul class="mk-list"><li><span class="mk-coin">BTC</span><span class="mk-name"><b>BTC</b>Bitcoin</span><span class="mk-num">59,418.2</span><span class="mk-chg">+0.96%</span></li><li><span class="mk-coin">ETH</span><span class="mk-name"><b>ETH</b>Ether</span><span class="mk-num">1,659.22</span><span class="mk-chg">+1.51%</span></li><li><span class="mk-coin">SOL</span><span class="mk-name"><b>SOL</b>Solana</span><span class="mk-num">71.38</span><span class="mk-chg">+1.21%</span></li><li><span class="mk-coin">XRP</span><span class="mk-name"><b>XRP</b>Ripple</span><span class="mk-num">0.9398</span><span class="mk-chg">+1.65%</span></li><li><span class="mk-coin">BNB</span><span class="mk-name"><b>BNB</b>BNB</span><span class="mk-num">551.74</span><span class="mk-chg">+1.06%</span></li><li><span class="mk-coin">AVAX</span><span class="mk-name"><b>AVAX</b>Avalanche</span><span class="mk-num">6.406</span><span class="mk-chg">+0.96%</span></li><li><span class="mk-coin">LINK</span><span class="mk-name"><b>LINK</b>Chainlink</span><span class="mk-num">9.0708</span><span class="mk-chg is-down">−1.03%</span></li></ul></div>
+  <div class="mk-card"><div class="mk-seg"><b>Swap</b><span>Limit</span></div>
+  <div class="mk-box"><p class="mk-lbl">From</p><div class="mk-row"><span class="mk-coin">₮</span><b>USDT</b><span class="mk-big">250.00</span></div><p class="mk-lbl">Available 1,240.00 USDT</p></div>
+  <div class="mk-swap">⇅</div>
+  <div class="mk-box"><p class="mk-lbl">To</p><div class="mk-row"><span class="mk-coin">₿</span><b>BTC</b><span class="mk-big">0.004207</span></div><p class="mk-lbl">1 BTC = 59,418.2 USDT</p></div>
+  <span class="mk-btn">Get a quote</span><p class="mk-note">Zero fees · quote holds for 8 s</p></div>
+</div></figure>
+              <figure class="shot" data-url="freedx.com/buy-crypto" role="img" aria-label="Buy and sell crypto with a card, comparing payment providers" aria-hidden="true"><div class="mk mk-split">
+  <div><div class="mk-tabs"><b>Buy &amp; Sell</b><span>Fiat deposit</span><span>Fiat withdraw</span></div><p class="mk-h">Buy USDT with USD</p>
+  <p class="mk-sub">Visa · Mastercard · Apple Pay · Google Pay</p>
+  <div class="mk-card"><div class="mk-seg"><b>Buy</b><span>Sell</span></div>
+  <p class="mk-lbl">Spend</p><div class="mk-field"><span class="mk-big">500</span><span class="mk-pill">$ USD</span></div>
+  <p class="mk-lbl">Receive ≈</p><div class="mk-field"><span class="mk-big">499.20</span><span class="mk-pill">₮ USDT</span></div>
+  <span class="mk-btn">Buy USDT</span></div></div>
+  <div class="mk-card"><p class="mk-lbl">Payment providers</p>
+  <ul class="mk-rows"><li><b>Card · Provider A</b><span>499.20 USDT</span><em>Best rate</em></li><li><b>Card · Provider B</b><span>497.85 USDT</span></li><li><b>Apple Pay</b><span>496.10 USDT</span></li></ul>
+  <p class="mk-note">Quotes refresh every 10 s</p></div>
+</div></figure>
+              <figure class="shot" data-url="freedx.com/deposit/crypto" role="img" aria-label="Crypto deposit: asset, network, then the address with a QR code" aria-hidden="true"><div class="mk mk-side">
+  <ul class="mk-nav"><li class="is-on">Deposit crypto</li><li>Withdraw crypto</li><li>Deposit fiat</li><li>Withdraw fiat</li></ul>
+  <div><ol class="mk-steps"><li><p class="mk-st">Choose asset</p><div class="mk-field"><span class="mk-coin">₮</span><b>USDT</b><span class="mk-chev">⌄</span></div></li>
+  <li><p class="mk-st">Choose network</p><div class="mk-field"><span class="mk-coin">Ξ</span><b>Ethereum (ERC20)</b><span class="mk-chev">⌄</span></div></li>
+  <li><p class="mk-st">Deposit address</p><div class="mk-addr"><div class="mk-qr"><i></i><i></i><i></i><i></i><s></s><s></s><i></i><s></s><s></s><i></i><i></i><i></i><i></i><i></i><i></i><s></s><s></s><i></i><s></s><s></s><i></i><i></i><i></i><i></i><i></i><i></i><i></i><s></s><s></s><s></s><s></s><s></s><s></s><i></i><i></i><i></i><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><i></i><i></i><i></i><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><i></i><i></i><s></s><s></s><i></i><s></s><s></s><i></i><s></s><s></s><i></i><i></i><i></i><i></i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div><p class="mk-lbl">Address</p><p class="mk-mono">0xa041AA77…E6F3935d18b80</p><p class="mk-lbl">Min. deposit 5 USDT · memo not needed</p></div></div></li></ol></div>
+</div></figure>
+              <figure class="shot" data-url="freedx.com/fiat/deposit" role="img" aria-label="Fiat deposit by bank transfer, with its FAQ" aria-hidden="true"><div class="mk mk-split">
+  <div><div class="mk-tabs"><span>Buy &amp; Sell</span><b>Fiat deposit</b><span>Fiat withdraw</span></div><p class="mk-h">Fiat deposit</p>
+  <div class="mk-info">Send a USD transfer from an account in your own name. Your reference stays the same.</div>
+  <div class="mk-card"><p class="mk-lbl">Currency</p><div class="mk-field"><span class="mk-coin">$</span><b>USD</b><span class="mk-chev">⌄</span></div>
+  <p class="mk-lbl">Transfer method</p><div class="mk-field"><b>Bank transfer (SWIFT)</b><span class="mk-chev">⌄</span></div><span class="mk-btn">Continue</span></div></div>
+  <div><p class="mk-lbl">FAQ</p><ul class="mk-faq"><li>How can I deposit fiat currency?</li><li>How long do fiat deposits take?</li><li>Are there limits and fees?</li><li>Which banks are supported?</li></ul></div>
+</div></figure>
+              <figure class="shot" data-url="freedx.com/fiat/withdraw" role="img" aria-label="Fiat withdrawal with the fee and the amount received" aria-hidden="true"><div class="mk mk-split">
+  <div><p class="mk-h">Fiat withdrawal</p><div class="mk-card">
+  <p class="mk-lbl">Amount</p><div class="mk-field"><span class="mk-big">1,200</span><span class="mk-max">Max</span><span class="mk-pill">$ USD</span></div><p class="mk-lbl mk-r">Available 3,480.00 USD</p>
+  <p class="mk-lbl">Transfer method</p><div class="mk-field"><b>Bank transfer (SWIFT)</b><span class="mk-chev">⌄</span></div>
+  <ul class="mk-kv"><li><span>From account</span><b>Funding</b></li><li><span>Fee</span><b>15.00 USD</b></li><li class="is-total"><span>You receive</span><b>1,185.00 USD</b></li></ul>
+  <span class="mk-btn">Continue</span></div></div>
+  <div><p class="mk-lbl">FAQ</p><ul class="mk-faq"><li>How can I withdraw fiat currency?</li><li>How long do withdrawals take?</li><li>What are the limits?</li></ul></div>
+</div></figure>
+              <figure class="shot" data-url="freedx.com/vip" role="img" aria-label="The VIP program: fee levels and progress to the next one" aria-hidden="true"><div class="mk"><div class="mk-two"><div class="mk-card mk-lvl"><span class="mk-hex">0</span><div><b>VIP 0</b><em>Current level</em></div><dl><dt>Spot maker</dt><dd>0.1%</dd><dt>Spot taker</dt><dd>0.1%</dd><dt>Futures maker</dt><dd>0.02%</dd><dt>Futures taker</dt><dd>0.055%</dd></dl></div><div class="mk-card mk-lvl is-next"><span class="mk-hex">1</span><div><b>VIP 1</b><em>Next level</em></div><dl><dt>Spot maker</dt><dd>0.095%</dd><dt>Spot taker</dt><dd>0.1%</dd><dt>Futures maker</dt><dd>0.02%</dd><dt>Futures taker</dt><dd>0.0525%</dd></dl></div></div>
+  <div class="mk-card"><p class="mk-st">Unlock VIP 1: meet one of these</p><div class="mk-three"><div class="mk-req"><p class="mk-lbl">Total balance (USD)</p><div class="mk-row"><b>640</b><span>1,000</span></div><div class="mk-bar"><i style="width:64%"></i></div></div><div class="mk-req"><p class="mk-lbl">30-day spot volume</p><div class="mk-row"><b>21,300</b><span>50,000</span></div><div class="mk-bar"><i style="width:43%"></i></div></div><div class="mk-req"><p class="mk-lbl">30-day futures volume</p><div class="mk-row"><b>96,000</b><span>500,000</span></div><div class="mk-bar"><i style="width:19%"></i></div></div></div></div></div></figure>
+              <figure class="shot" data-url="freedx.com/rewards" role="img" aria-label="The Rewards Hub landing with earnings of other traders" aria-hidden="true"><div class="mk mk-hub">
+  <span class="mk-orb" style="left:8%;top:14%;--s:90px">₮</span><span class="mk-orb" style="left:78%;top:10%;--s:70px">₿</span><span class="mk-orb" style="left:4%;top:62%;--s:120px">₮</span><span class="mk-orb" style="left:70%;top:58%;--s:100px">Ξ</span>
+  <span class="mk-chip" style="left:24%;top:18%">Pump Kid · 624.00 USDT</span><span class="mk-chip" style="left:58%;top:30%">Chain Lord · 982.57 USDT</span><span class="mk-chip" style="left:16%;top:74%">Crypto Hunter · 425.69 USDT</span><span class="mk-chip" style="left:56%;top:80%">Coin Ninja · 810.83 USDT</span>
+  <div class="mk-hub__t"><p>Explore <b>Rewards Hub</b></p><p>activities and earn rewards</p><span class="mk-btn">All campaigns</span></div>
+</div></figure>
+              <figure class="shot" data-url="freedx.com/rewards/campaigns" role="img" aria-label="Campaign list: vouchers, rewards and task progress" aria-hidden="true"><div class="mk"><p class="mk-h">Campaign list</p><div class="mk-tabs"><b>All campaigns</b><span>Joined</span><span>History</span></div>
+  <div class="mk-two"><div class="mk-ticket"><div><p class="mk-lbl">Futures voucher</p><p class="mk-amt">10 USDT</p></div><div><b>Two-week habit</b><p>Deposit 100 USDT, trade 100 USDT in Spot and log in 14 days in a row.</p><span class="mk-tag">Ends in 11 days</span><span class="mk-btn">Join offer</span></div></div>
+  <div class="mk-ticket"><div><p class="mk-lbl">Reward</p><p class="mk-amt">5 USDT</p></div><div><b>Mobile boost</b><p>Install the app, deposit 100 USDT and trade 100 USDT in Spot.</p><div class="mk-segbar"><i class="on"></i><i class="on"></i><i></i></div><p class="mk-lbl">Tasks 2 of 3</p><span class="mk-btn">Continue</span></div></div></div></div></figure>
+            </div>
+          </div>
+          <div class="reel__ctrl">
+            <div class="reel__nav"><button type="button" class="reel__dot is-on" aria-label="Show Convert" aria-current="true"></button><button type="button" class="reel__dot" aria-label="Show Buy and sell crypto with a card"></button><button type="button" class="reel__dot" aria-label="Show Crypto deposit"></button><button type="button" class="reel__dot" aria-label="Show Fiat deposit by bank transfer"></button><button type="button" class="reel__dot" aria-label="Show Fiat withdrawal with limits"></button><button type="button" class="reel__dot" aria-label="Show The VIP program"></button><button type="button" class="reel__dot" aria-label="Show The Rewards Hub landing"></button><button type="button" class="reel__dot" aria-label="Show Campaign list with vouchers"></button></div>
+            <span class="reel__count" aria-live="polite"><span id="reel-n">1</span> / 8</span>
+            <button type="button" class="reel__btn" id="reel-prev" aria-label="Previous screen"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+            <button type="button" class="reel__btn" id="reel-next" aria-label="Next screen"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+            <button type="button" class="reel__btn" id="reel-play" aria-label="Pause the slideshow" aria-pressed="false"><svg viewBox="0 0 16 16" class="ic-pause"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg viewBox="0 0 16 16" class="ic-play"><path d="M5 3.5 12 8l-7 4.5z"/></svg></button>
+          </div>
+        </div>
+      </div></div>
+  </section>
+
+  <section class="section ground-inverse" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exp-h">Eight years of React in production. <span class="muted">Four of them leading frontend teams</span></h2>
+      </div>
+      <ul class="rows jobs">
+        <li><span class="jobs__co"><a class="link" href="https://freedx.com/">FreedX</a><small>Senior Frontend Engineer · 2025 – now</small></span><span class="jobs__what">Trading, P2P, payments and the back office of a crypto exchange.</span></li>
+        <li><span class="jobs__co">Priotix<small>Lead Frontend Engineer, SBM · 2023 – 2025</small></span><span class="jobs__what">Led the frontend of a construction platform from its first release.</span></li>
+        <li><span class="jobs__co"><a class="link" href="https://inomma.com/">Inomma</a><small>Frontend Developer, then Tech Lead · 2021 – 2023</small></span><span class="jobs__what">Web shops for Scopely games, then the Invader portal builder.</span></li>
+        <li><span class="jobs__co"><a class="link" href="https://www.bluip.com/">BluIP</a><small>Frontend Developer · 2019 – 2021</small></span><span class="jobs__what">React interfaces for a cloud communications provider.</span></li>
+      </ul>
+      <div class="grid exp-stats" data-moment="counter-rolls">
+        <div class="span-3"><p class="t-stat">8</p><p class="t-small muted">years building with React</p></div>
+        <div class="span-3"><p class="t-stat">4</p><p class="t-small muted">years leading frontend teams</p></div>
+        <div class="span-3"><p class="t-stat">5</p><p class="t-small muted">companies, from intern to lead</p></div>
+        <div class="span-3"><p class="t-stat">700</p><p class="t-small muted">game levels in two mobile games</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projects-h">Products I led and built. <span class="muted">Enterprise tools, game shops and an admin console</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Approval workflow frontend for SBM</h3>
+            <p>Contracts, correspondence and tasks for a construction company, signed off step by step in one platform.</p>
+            <div class="panel" data-ground="sky">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">Contract SP-118 · Supply of rebar</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ui-check__label">Legal review</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ui-check__label">Finance approval</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ui-check__label">Site manager sign-off</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ui-check__label">Director signature</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ui-check__label">Send to the archive</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Web shops for Scopely games</h3>
+            <p>Player portals for The Walking Dead, Looney Tunes and WWE Champions: offers, coins and tournaments.</p>
+            <div class="panel" data-ground="sky">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3" aria-hidden="true">LT</span><span class="ui-note__text"><span class="ui-note__title">Special offer bought<time>now</time></span><span class="ui-note__body">Mega bundle, 1,200 coins and a legendary card</span></span><span class="ui-btn ui-btn--sm ui-note__btn">View</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">TW</span><span class="ui-note__text"><span class="ui-note__title">Tournament ends in 2 hours<time>4m</time></span><span class="ui-note__body">You are 3rd of 250 on the leaderboard</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Daily reward collected<time>12m</time></span><span class="ui-note__body">Day 6 of 7, the next one is a bonus pack</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Frontend for the Invader portal builder</h3>
+          <p>One codebase to launch a web shop for every new game. I set up the monorepo, its standards and its CI.</p>
+          <div class="panel" data-ground="sky">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-code" data-ui="code">
+                <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>portal.config.ts</span><span class="ui-code__tab"><i class="ui-code__lang">TS</i>theme.ts</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>New</span></div>
+                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">export default</span> <span class="f">definePortal</span>({</span>
+<span class="ui-code__ln" data-n="2">  game: <span class="s">'looney-tunes'</span>,</span>
+<span class="ui-code__ln is-mark" data-n="3" data-note="One line switches the whole brand.">  theme: <span class="f">brand</span>(<span class="s">'acme'</span>),</span>
+<span class="ui-code__ln" data-n="4">  shop: <span class="f">coins</span>(),</span>
+<span class="ui-code__ln" data-n="5" data-note="Tournaments and rewards come from the CMS.">  events: <span class="f">cms</span>(),</span>
+<span class="ui-code__ln" data-n="6">  auth: <span class="f">cognito</span>(),</span>
+<span class="ui-code__ln" data-n="7">});</span></code></pre>
+                <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>A new game's shop from one config file.</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>The FreedX back office frontend</h3>
+          <p>Admin tools for support, compliance and marketing, with two-factor sign-off on every sensitive action.</p>
+          <div class="panel" data-ground="sky">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head"><div class="ui-title">Customer #20418 · Actions</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 4 on</div></div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Spot trading</span><span class="ui-tg__sub">Turning it off needs your 2FA code</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Spot trading"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Withdrawals</span><span class="ui-tg__sub">Whitelisted addresses only</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Withdrawals"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">P2P offers</span><span class="ui-tg__sub">Paused while an appeal is open</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="P2P offers"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">VIP level 3 fees</span><span class="ui-tg__sub">From the campaign settings</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="VIP level 3 fees"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-h">Frontend skills and tools. <span class="muted">TypeScript first, on web and mobile</span></h2>
+      </div>
+      <ul class="tools">
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/react.svg);--brand:#61DAFB" aria-hidden="true"><i></i></span>React</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/nextdotjs.svg);--brand:#FFFFFF" aria-hidden="true"><i></i></span>Next.js</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/typescript.svg);--brand:#3178C6" aria-hidden="true"><i></i></span>TypeScript</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/expo.svg);--brand:#FFFFFF" aria-hidden="true"><i></i></span>Expo</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/reactquery.svg);--brand:#FF4154" aria-hidden="true"><i></i></span>TanStack</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/nx.svg);--brand:#FFFFFF" aria-hidden="true"><i></i></span>Nx</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/tailwindcss.svg);--brand:#06B6D4" aria-hidden="true"><i></i></span>Tailwind</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/storybook.svg);--brand:#FF4785" aria-hidden="true"><i></i></span>Storybook</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/cypress.svg);--brand:#69D3A7" aria-hidden="true"><i></i></span>Cypress</li>
+        <li><span class="tool-ic" style="--logo:url(assets/icons/si/vite.svg);--brand:#646CFF" aria-hidden="true"><i></i></span>Vite</li>
+      </ul>
+      <ul class="rows skill-rows">
+        <li><b>Web</b><span>React 19, Next.js 15, Vite, Module Federation, PWA</span></li>
+        <li><b>Mobile</b><span>React Native, Expo, Reanimated, Gesture Handler</span></li>
+        <li><b>State and data</b><span>TanStack Query, Router and Form, Zustand, Redux, Zod</span></li>
+        <li><b>UI</b><span>Tailwind CSS, Radix UI, MUI, styled-components, Storybook</span></li>
+        <li><b>Real-time</b><span>WebSockets, Socket.IO, SignalR</span></li>
+        <li><b>Testing</b><span>Jest, Vitest, Testing Library, Cypress, Playwright</span></li>
+      </ul>
+      <div data-moment="marquee-row" data-moment-opts='{"speed": 32}'>
+        <ul class="mo-mq__track"><li>Crypto exchange</li><li>P2P trading</li><li>Construction platform</li><li>Document workflows</li><li>Game web shops</li><li>Portal builder</li><li>Admin consoles</li><li>Mobile games</li><li>Micro-frontends</li><li>Design systems</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <h2 id="games-h">Mobile apps: two puzzle games of my own</h2>
+          <p class="t-lead">Puzzle games in React Native and Expo, launching on the App Store and Google Play under the Joytap Games label.</p>
+          <ul class="games-list">
+            <li><img src="img/hoppy-icon.webp" alt="Hoppy Blocks app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://hoppyblocks.com">Hoppy Blocks</a></p><p>A block puzzle with an endless mode and 300 levels. The game rules run in a pure TypeScript engine, fully unit-tested.</p></div></li>
+            <li><img src="img/gloss-icon.webp" alt="Gloss Maze app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://glossmaze.com">Gloss Maze</a></p><p>A maze-painting puzzle with 400 generated levels, each one checked as solvable by a built-in solver.</p></div></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 phones">
+          <figure class="phone" style="--bar:#161d4a;--bar-ink:#fff"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/hoppy-1.webp" alt="Hoppy Blocks home screen with Classic and Adventure modes" width="786" height="1500" loading="lazy"></figure>
+          <figure class="phone" style="--bar:#e3efd4;--bar-ink:#1f2a12"><span class="phone__bar" aria-hidden="true"><b>9:41</b><i></i><b class="phone__sig">5G</b></span><img src="img/gloss-1.webp" alt="Gloss Maze level 12, the ball painting the maze orange" width="400" height="885" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Hiring a lead frontend engineer?</h2>
+        <p>The CV lists every role, project and stack. Or write to me at <a class="link" href="mailto:nsargsyan996@gmail.com">nsargsyan996@gmail.com</a>.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="Narek_Sargsyan_CV.pdf" download>Download CV<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Narek Sargsyan</a>
+          <p class="footer__lede">Lead and senior frontend engineer in Yerevan, Armenia.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Work</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#games">Games</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>About</h3><ul><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="mailto:nsargsyan996@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/narek-sargsyan-076711198">LinkedIn</a></li><li><a href="tel:+37494736363">Call</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Narek Sargsyan</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+{
+  const root = document.getElementById('reel');
+  if (root) {
+    const shots = [...root.querySelectorAll('.shot')], dots = [...root.querySelectorAll('.reel__dot')];
+    const url = document.getElementById('reel-url'), n = document.getElementById('reel-n'), play = document.getElementById('reel-play');
+    const stage = root.querySelector('.reel__stage');
+    const fit = () => stage.style.setProperty('--k', Math.min(1, stage.clientWidth / 720).toFixed(4));
+    const ro = new ResizeObserver(fit); ro.observe(stage); fit();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null, paused = still, hover = false;
+    const show = k => {
+      i = (k + shots.length) % shots.length;
+      shots.forEach((s, j) => { s.classList.toggle('is-on', j === i); s.toggleAttribute('aria-hidden', j !== i); });
+      dots.forEach((d, j) => { d.classList.toggle('is-on', j === i); d.toggleAttribute('aria-current', j === i); });
+      url.textContent = shots[i].dataset.url; n.textContent = i + 1;
+      
+    };
+    const tick = () => { clearTimeout(timer); if (!paused && !hover && !document.hidden) timer = setTimeout(() => { show(i + 1); tick(); }, 3600); };
+    const setPaused = v => { paused = v; play.setAttribute('aria-pressed', v); play.setAttribute('aria-label', v ? 'Play the slideshow' : 'Pause the slideshow'); tick(); };
+    dots.forEach((d, j) => d.addEventListener('click', () => { show(j); tick(); }));
+    document.getElementById('reel-prev').addEventListener('click', () => { show(i - 1); tick(); });
+    document.getElementById('reel-next').addEventListener('click', () => { show(i + 1); tick(); });
+    play.addEventListener('click', () => setPaused(!paused));
+    root.addEventListener('pointerenter', () => { hover = true; clearTimeout(timer); });
+    root.addEventListener('pointerleave', () => { hover = false; tick(); });
+    root.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { show(i + 1); tick(); } if (e.key === 'ArrowLeft') { show(i - 1); tick(); } });
+    document.addEventListener('visibilitychange', tick);
+    if (still) setPaused(true); else tick();
+  }
+}
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
