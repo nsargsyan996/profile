@@ -53,6 +53,50 @@
     #games .games-panel { height: auto; aspect-ratio: 1 / .82; margin-top: var(--s-7); }
   }
   @media (max-width: 639px) { #games .games-panel { margin-top: var(--s-6); aspect-ratio: 1 / 1; } }
+  /* scroll reveal: each block rises into place as its section comes in, staggered within its group */
+  html.rv [data-rv] { opacity: 0; translate: 0 32px; filter: blur(6px);
+    transition: opacity .7s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1), filter .7s cubic-bezier(.2,.7,.2,1), scale .9s cubic-bezier(.2,.7,.2,1);
+    transition-delay: calc(var(--rv-i, 0) * var(--rv-step, 90ms)); }
+  html.rv [data-rv="zoom"] { scale: .96; translate: 0 48px; }
+  html.rv [data-rv="side"] { translate: -24px 0; }
+  html.rv [data-rv].is-in { opacity: 1; translate: 0 0; filter: none; scale: 1; }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+      #games .phone--a { animation: rv-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+      #games .phone--b { animation: rv-drift-b linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+      @keyframes rv-drift { from { translate: 0 60px; } to { translate: 0 -40px; } }
+      @keyframes rv-drift-b { from { translate: 0 120px; } to { translate: 0 -80px; } }
+    }
+  }
+  /* projects: cards stack on scroll, each one sliding over the last (sticky), the one beneath sinking back */
+  @media (min-width: 640px) {
+    main > section#projects { height: auto; min-height: 0; }
+    #projects > .wrap { display: block; height: auto; }
+    #projects .grid { display: block; counter-reset: proj; }
+    #projects .card {
+      --si: 0; position: sticky; top: calc(var(--nav) + 24px + var(--si) * 20px);
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto auto 1fr;
+      column-gap: clamp(24px, 4vw, 64px); height: min(calc(100svh - var(--nav) - 140px), 620px);
+      padding: clamp(24px, 3.2vw, 48px); margin: 0 0 16vh; border-radius: 28px;
+      background: #232323; border: 1px solid rgb(255 255 255 / .09);
+      box-shadow: 0 -24px 48px -16px rgb(0 0 0 / .55); transform-origin: 50% 0; will-change: transform;
+      counter-increment: proj;
+    }
+    #projects .card:nth-child(2) { --si: 1; background: #282828; }
+    #projects .card:nth-child(3) { --si: 2; background: #2d2d2d; }
+    #projects .card:nth-child(4) { --si: 3; background: #323232; margin-bottom: 0; }
+    #projects .card::before { content: "0" counter(proj); grid-column: 1; grid-row: 1; align-self: end; margin-bottom: var(--s-4);
+      font: 500 14px/1 var(--font-mono, ui-monospace, monospace); color: var(--muted); letter-spacing: .04em; }
+    #projects .card > h3 { grid-column: 1; grid-row: 2; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 var(--s-4); }
+    #projects .card > p { grid-column: 1; grid-row: 3; min-height: 0; color: var(--muted); }
+    #projects .card > .panel { grid-column: 2; grid-row: 1 / -1; margin: 0; height: 100%; min-height: 0; border-radius: 20px;
+      rotate: var(--tilt, 0deg); transition: rotate .2s linear; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #projects .card { grid-template-columns: 1fr; grid-template-rows: auto auto auto 1fr; height: min(calc(100svh - var(--nav) - 120px), 760px); }
+    #projects .card::before { align-self: start; }
+    #projects .card > .panel { grid-column: 1; grid-row: 4; margin-top: var(--s-5); height: auto; }
+  }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
@@ -217,7 +261,7 @@
     #games .fill { display: block; }
   }
   /* inside visuals: the job rows, the tool tiles, the game screens */
-  .jobs > li { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); align-items: start; }
+  .jobs > li { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); align-items: center; }
   .jobs .jobs__when { display: block; margin-bottom: var(--s-1); }
   .jobs .jobs__when { font-family: var(--font-mono); font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
   .jobs .jobs__co { display: block; font-family: var(--font-display); font-size: var(--t-card); }
@@ -454,9 +498,7 @@
               </div></div>
             </div>
           </article>
-        </div>
-      </div>
-      <div class="grid">
+
         <article class="card card--row card--open span-6">
           <h3>Frontend for the Invader portal builder</h3>
           <p>One codebase to launch a web shop for every new game. I set up the monorepo, its standards and its CI.</p>
@@ -493,6 +535,7 @@
             </div></div>
           </div>
         </article>
+      </div>
       </div>
     </div>
   </section>
@@ -611,5 +654,65 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const groups = [
+    ['main > section:not(.hero) .section-head, .closing .section-head', ''],
+    ['.jobs > li', 'side', 70], ['.exp-stats > div', '', 90],
+    ['.tools > li', '', 40], ['.skill-rows > li', 'side', 60], ['#skills [data-moment="marquee-row"]', ''],
+    ['#games .span-5 > h2, #games .t-lead', ''], ['.games-list > li', 'side', 100], ['.games-panel', 'zoom'],
+    ['.closing__cta > .btn', ''], ['.closing__links .grid > *', '', 80]
+  ];
+  const els = [];
+  groups.forEach(([sel, kind, step]) => {
+    const list = [...document.querySelectorAll(sel)];
+    const byParent = new Map();
+    list.forEach(el => {
+      const i = byParent.get(el.parentElement) || 0; byParent.set(el.parentElement, i + 1);
+      el.dataset.rv = kind; el.style.setProperty('--rv-i', Math.min(i, 9));
+      if (step) el.style.setProperty('--rv-step', step + 'ms');
+      els.push(el);
+    });
+  });
+  document.documentElement.classList.add('rv');
+  const done = el => { el.removeAttribute('data-rv'); el.classList.remove('is-in'); el.style.removeProperty('--rv-i'); el.style.removeProperty('--rv-step'); };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el); el.classList.add('is-in');
+    const t = 1100 + (parseFloat(getComputedStyle(el).transitionDelay) || 0) * 1000;
+    setTimeout(() => done(el), t);   // hand the element back to its hover styles
+  }), { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+  els.forEach(el => io.observe(el));
+  addEventListener('beforeprint', () => els.forEach(done));
+})();
+</script>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('#projects .card')];
+  if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wide = matchMedia('(min-width: 640px)');
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    if (!wide.matches) { cards.forEach(c => { c.style.transform = ''; c.style.filter = ''; c.style.removeProperty('--tilt'); }); return; }
+    const vh = innerHeight;
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect(), top = parseFloat(getComputedStyle(c).top) || 0;
+      // arrival: the panel straightens as the card reaches its place
+      const arrive = Math.min(1, Math.max(0, (r.top - top) / (vh * .6)));
+      c.style.setProperty('--tilt', `${(i % 2 ? 2.4 : -2.4) * arrive}deg`);
+      // covered: the next card slides over and this one sinks back
+      const next = cards[i + 1];
+      let cover = 0;
+      if (next) { const n = next.getBoundingClientRect(); cover = Math.min(1, Math.max(0, (r.bottom - n.top) / r.height)); }
+      c.style.transform = cover ? `scale(${1 - cover * .06})` : '';
+      c.style.filter = cover ? `brightness(${1 - cover * .45})` : '';
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); update();
+})();
+</script>
 </body>
 </html>
