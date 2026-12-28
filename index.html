@@ -134,6 +134,20 @@
   #games .shots--blob .shots__track { animation-duration: 50s; }
   @media (max-width: 1023px) { #games .games-panel { aspect-ratio: 1 / 1.05; } }
   @media (max-width: 639px) { #games .games-panel { aspect-ratio: 1 / 1.35; } }
+  .games-list .game-ic { width: 56px; height: 56px; flex: none; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(160deg, #1f6fb2, #0d2f57); color: #fff; font: 500 24px/1 var(--font-display); }
+  @media (min-width: 1024px) {
+    main > section#games { height: auto; min-height: 100svh; }
+    #games .games-list { gap: var(--s-5); }
+    #games .games-stage { min-height: 640px; height: auto; }
+    #games > .wrap, #games .grid.fill { height: auto; }
+    #games .grid.fill { align-items: stretch; flex: none; }
+    #games .games-panel { height: 100%; }
+  }
+  @media (min-width: 640px) {
+    main > section#skills { height: auto; min-height: 100svh; }
+    #skills > .wrap { height: auto; }
+  }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
@@ -613,10 +627,11 @@
     <div class="wrap">
       <div class="grid grid--top fill">
         <div class="span-5">
-          <h2 id="games-h">Mobile apps: three puzzle games of my own</h2>
-          <p class="t-lead">Puzzle games in Unity and React Native under the Joytap Games label. Blob Belt is out on iPhone and iPad; the other two are launching on the App Store and Google Play.</p>
+          <h2 id="games-h">Mobile apps: four games of my own</h2>
+          <p class="t-lead">Games in Unity and React Native under the Joytap Games label. Blob Belt is out on iPhone and iPad; the others are on their way to the App Store and Google Play.</p>
           <ul class="games-list">
             <li><img draggable="false" src="img/blob-icon.webp" alt="Blob Belt app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://blobbelt.com/" target="_blank" rel="noopener noreferrer">Blob Belt</a></p><p>A pixel-picture puzzle: jelly blobs ride a conveyor belt and pop cubes of their own color. Built in Unity, with hand-made levels each checked as solvable, in 33 languages.</p></div></li>
+            <li><span class="game-ic" aria-hidden="true">R</span><div><p class="t-card"><a class="link" href="https://ringsail-game.web.app/" target="_blank" rel="noopener noreferrer">Ringsail: Island Battle</a></p><p>Steer a boat, close a ring on the open sea and raise an island inside it, then hold it when the tide comes in. In development.</p></div></li>
             <li><img draggable="false" src="img/hoppy-icon.webp" alt="Hoppy Blocks app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://hoppyblocks.com" target="_blank" rel="noopener noreferrer">Hoppy Blocks</a></p><p>A block puzzle with an endless mode and 600 levels, in 10+ languages. The game logic runs apart from the interface, fully unit-tested.</p></div></li>
             <li><img draggable="false" src="img/gloss-icon.webp" alt="Gloss Maze app icon" width="56" height="56"><div><p class="t-card"><a class="link" href="https://glossmaze.com" target="_blank" rel="noopener noreferrer">Gloss Maze</a></p><p>An endless maze-painting puzzle: every level is generated from its number and checked as solvable, in 12 languages.</p></div></li>
           </ul>
